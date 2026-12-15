@@ -1,10 +1,10 @@
 
-const version='sling-1797368333515'
-const shell = ["./180.png","./192.png","./512.png","./index.html","./lake.png","./logo.svg","./lotus.html","./manifest.webmanifest","./mark.svg","./refresh.html","./refresh.js","./speech.bin","./assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","./assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","./assets/index-B7WZOfAM.js","./assets/index-DLZTmW8h.css","./assets/instrument-serif-latin-400-italic-DKMiL14s.woff2","./assets/instrument-serif-latin-400-italic-u__WvvIK.woff","./assets/instrument-serif-latin-400-normal-BVbkICAY.woff","./assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2","./licenses/DMSans.txt","./licenses/Flite.txt","./licenses/InstrumentSerif.txt","./licenses/Lucide.txt","./licenses/idb-keyval.txt","./licenses/papaparse.txt","./licenses/react-dom.txt","./licenses/react.txt","./licenses/spelling.txt","./licenses/zod.txt"]
+const version='sling-1797369078555'
+const shell = ["./180.png","./192.png","./512.png","./cloud.js","./index.html","./lake.png","./logo.svg","./lotus.html","./manifest.webmanifest","./mark.svg","./refresh.html","./refresh.js","./speech.bin","./assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","./assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","./assets/index-4QOztgSr.css","./assets/index-BLsuMu6Y.js","./assets/instrument-serif-latin-400-italic-DKMiL14s.woff2","./assets/instrument-serif-latin-400-italic-u__WvvIK.woff","./assets/instrument-serif-latin-400-normal-BVbkICAY.woff","./assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2","./licenses/DMSans.txt","./licenses/Flite.txt","./licenses/InstrumentSerif.txt","./licenses/Lucide.txt","./licenses/auth-js.txt","./licenses/functions-js.txt","./licenses/idb-keyval.txt","./licenses/papaparse.txt","./licenses/postgrest-js.txt","./licenses/react-dom.txt","./licenses/react.txt","./licenses/realtime-js.txt","./licenses/spelling.txt","./licenses/storage-js.txt","./licenses/supabase-js.txt","./licenses/zod.txt"]
 self.oninstall = event => event.waitUntil((async () => {
   // An unavailable optional file must not trap a device on a legacy build.
   const cache = await caches.open(version)
-  const core = shell.filter(path=>path==='./index.html'||/\.(css|js)$/.test(path)&&path.startsWith('./assets/'))
+  const core = shell.filter(path=>path==='./index.html'||path==='./cloud.js'||/\.(css|js)$/.test(path)&&path.startsWith('./assets/'))
   await cache.addAll(core.map(path => new Request(new URL(path, self.registration.scope), {cache:'reload'})))
   await Promise.allSettled(shell.filter(path=>!core.includes(path)).map(path=>cache.add(new Request(new URL(path,self.registration.scope),{cache:'reload'}))))
   await self.skipWaiting()
